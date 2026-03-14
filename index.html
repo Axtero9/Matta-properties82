@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matta Properties – Delhi's Trusted Real Estate Partner</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --ink: #1a1410;
+    --cream: #f5f0e8;
+    --warm: #e8dcc8;
+    --gold: #c9973a;
+    --gold-light: #e8b84b;
+    --rust: #8b3a2a;
+    --text-mid: #5a4e42;
+    --text-light: #9e8e7e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ── NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.4s, box-shadow 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(245, 240, 232, 0.95);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 rgba(201, 151, 58, 0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--ink) !important;
+    color: var(--cream) !important;
+    padding: 0.6rem 1.4rem;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold) !important; color: var(--ink) !important; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 6rem 4rem;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border-radius: 1px;
+    margin-bottom: 1.8rem;
+    width: fit-content;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.85rem 2rem;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold); color: var(--ink); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    padding: 0.85rem 2rem;
+    border: 1.5px solid var(--ink);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--cream); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(201, 151, 58, 0.3);
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-img-wrap {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #2c2118 0%, #4a3728 40%, #6b4f38 100%);
+  }
+  .hero-img-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('https://images.unsplash.com/photo-1582407947304-fd86f28f9e42?w=900&q=80') center/cover no-repeat;
+    opacity: 0.35;
+    mix-blend-mode: luminosity;
+  }
+  .hero-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--cream) 0%, transparent 15%);
+  }
+  .hero-decor {
+    position: absolute;
+    bottom: 3rem;
+    right: 3rem;
+    background: rgba(201, 151, 58, 0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(201, 151, 58, 0.3);
+    padding: 1.5rem 2rem;
+    color: var(--cream);
+    animation: fadeUp 1s 0.7s ease both;
+  }
+  .hero-decor-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 0.3rem;
+  }
+  .hero-decor-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .hero-decor-sub {
+    font-size: 0.75rem;
+    opacity: 0.6;
+    margin-top: 0.25rem;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-bar {
+    background: var(--ink);
+    padding: 0.85rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-inner {
+    display: inline-flex;
+    gap: 0;
+    animation: marquee 28s linear infinite;
+  }
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0 2rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245, 240, 232, 0.6);
+  }
+  .marquee-dot {
+    width: 4px; height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 6rem 4rem; }
+  .section-eyebrow {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+  }
+  .section-desc {
+    color: var(--text-mid);
+    font-size: 1rem;
+    line-height: 1.75;
+    max-width: 520px;
+    font-weight: 300;
+  }
+  .gold-line {
+    width: 48px; height: 3px;
+    background: var(--gold);
+    margin: 1.2rem 0 1.8rem;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--ink); color: var(--cream); }
+  #services .section-title { color: var(--cream); }
+  #services .section-desc { color: rgba(245, 240, 232, 0.6); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    margin-top: 4rem;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .service-card {
+    background: var(--ink);
+    padding: 2.5rem 2rem;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .service-card:hover { background: #22190f; }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+  .service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.7rem;
+  }
+  .service-desc {
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: rgba(245, 240, 232, 0.5);
+  }
+
+  /* ── PROPERTY TYPES ── */
+  #properties { background: var(--warm); }
+  .props-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .prop-card {
+    background: var(--cream);
+    border: 1px solid rgba(201, 151, 58, 0.15);
+    padding: 2rem;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+  .prop-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(26, 20, 16, 0.12);
+  }
+  .prop-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: rgba(201, 151, 58, 0.15);
+    line-height: 1;
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+  }
+  .prop-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .prop-desc {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* ── MATTA FLOORS ── */
+  #project {
+    background: var(--ink);
+    color: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+  }
+  .project-content {
+    padding: 6rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  #project .section-title { color: var(--cream); }
+  .project-location {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: rgba(245, 240, 232, 0.5);
+    margin-bottom: 2rem;
+  }
+  .amenities-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 2rem;
+  }
+  .amenity-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.85rem;
+    color: rgba(245, 240, 232, 0.75);
+  }
+  .amenity-check {
+    width: 18px; height: 18px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.65rem;
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .project-image {
+    position: relative;
+    overflow: hidden;
+    min-height: 500px;
+    background: linear-gradient(135deg, #3d2d1e 0%, #5c4030 50%, #8b6040 100%);
+  }
+  .project-image::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80') center/cover no-repeat;
+    opacity: 0.3;
+  }
+  .project-img-badge {
+    position: absolute;
+    top: 3rem;
+    left: 3rem;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 0.6rem 1.2rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── REPUTATION ── */
+  #reputation { background: var(--cream); }
+  .rep-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5rem;
+    align-items: start;
+    margin-top: 4rem;
+  }
+  .big-stat {
+    text-align: center;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 3rem 2rem;
+  }
+  .big-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4.5rem;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+  .big-stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-top: 0.5rem;
+  }
+  .review-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .review-card {
+    background: var(--warm);
+    padding: 1.8rem 2rem;
+    border-left: 3px solid var(--gold);
+  }
+  .review-text {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--text-mid);
+    font-style: italic;
+    margin-bottom: 1rem;
+  }
+  .review-author {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-light);
+  }
+  .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 0.6rem; }
+
+  /* ── HOURS ── */
+  #contact { background: var(--warm); padding: 6rem 4rem; }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-top: 4rem;
+  }
+  .contact-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+  }
+  .hours-table { width: 100%; }
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(201, 151, 58, 0.15);
+    font-size: 0.82rem;
+  }
+  .hours-day { color: var(--text-mid); font-weight: 500; }
+  .hours-time { color: var(--text-light); }
+  .hours-row.today .hours-day { color: var(--gold); font-weight: 700; }
+  .hours-row.today .hours-time { color: var(--gold); }
+
+  .contact-info { display: flex; flex-direction: column; gap: 0.9rem; }
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    font-size: 0.85rem;
+  }
+  .contact-icon {
+    width: 32px; height: 32px;
+    background: var(--gold);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    border-radius: 2px;
+  }
+  .contact-label {
+    font-size: 0.7rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .contact-val {
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-val:hover { color: var(--gold); }
+
+  .map-embed {
+    width: 100%;
+    height: 220px;
+    background: var(--ink);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+  .map-embed iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    filter: grayscale(20%) contrast(1.05);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #100d09;
+    color: rgba(245, 240, 232, 0.5);
+    padding: 3rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  footer .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--cream);
+  }
+  footer .logo span { color: var(--gold); }
+  footer p { font-size: 0.78rem; }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 7rem 1.5rem 4rem; }
+    section { padding: 4rem 1.5rem; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .props-grid { grid-template-columns: 1fr; }
+    #project { grid-template-columns: 1fr; }
+    .project-image { min-height: 250px; }
+    .rep-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Matta <span>Properties</span></div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#properties">Properties</a>
+    <a href="#project">Matta Floors</a>
+    <a href="#reputation">About</a>
+    <a href="#contact" class="nav-cta">Contact Us</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <span class="hero-badge">⭐ 4.8 Rating · 14 Years of Trust · Delhi NCR</span>
+    <h1 class="hero-title">Your <em>Dream</em><br>Property Awaits<br>in Delhi.</h1>
+    <p class="hero-sub">Delhi's most trusted real estate partner — from Patel Nagar to the entire NCR. Homes, offices, investments, and everything in between.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get Free Consultation</a>
+      <a href="#properties" class="btn-outline">Explore Properties</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">320<span style="font-size:1.4rem">+</span></div>
+        <div class="stat-label">Properties Sold</div>
+      </div>
+      <div>
+        <div class="stat-num">1,107<span style="font-size:1.4rem">+</span></div>
+        <div class="stat-label">Properties Leased</div>
+      </div>
+      <div>
+        <div class="stat-num">14</div>
+        <div class="stat-label">Years Active</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-wrap"></div>
+    <div class="hero-img-overlay"></div>
+    <div class="hero-decor">
+      <div class="hero-decor-label">Properties Leased</div>
+      <div class="hero-decor-val">1,107+</div>
+      <div class="hero-decor-sub">Across Delhi NCR</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-inner" id="marquee">
+    <span class="marquee-item">Residential Properties <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Commercial Spaces <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Builder Floors <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Farm Houses <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Tenant Verification <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Investment Strategies <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Legal Documentation <span class="marquee-dot"></span></span>
+    <span class="marquee-item">PG & Hostel Services <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Lease Negotiation <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Market Analysis <span class="marquee-dot"></span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Residential Properties <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Commercial Spaces <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Builder Floors <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Farm Houses <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Tenant Verification <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Investment Strategies <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Legal Documentation <span class="marquee-dot"></span></span>
+    <span class="marquee-item">PG & Hostel Services <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Lease Negotiation <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Market Analysis <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="reveal">
+    <div class="section-eyebrow">What We Offer</div>
+    <h2 class="section-title">Comprehensive Real<br>Estate Services</h2>
+    <div class="gold-line"></div>
+    <p class="section-desc">From first consultation to final handover — we handle every step of your property journey with expertise and integrity.</p>
+  </div>
+  <div class="services-grid reveal" style="transition-delay:0.15s">
+    <div class="service-card">
+      <span class="service-icon">🏠</span>
+      <div class="service-title">Buy & Sell</div>
+      <div class="service-desc">Residential and commercial property transactions handled with full market analysis and transparent pricing.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔑</span>
+      <div class="service-title">Rentals & PG</div>
+      <div class="service-desc">Builder floors, apartments, independent houses, PG accommodations, and hostels — curated for your needs.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📋</span>
+      <div class="service-title">Tenant Verification</div>
+      <div class="service-desc">Thorough background checks, lease negotiations, and legal documentation assistance for landlords and tenants.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📊</span>
+      <div class="service-title">Investment Strategy</div>
+      <div class="service-desc">Data-driven market analysis to identify high-yield opportunities across Delhi NCR's dynamic property landscape.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🏗️</span>
+      <div class="service-title">Property Management</div>
+      <div class="service-desc">End-to-end property management — maintenance, tenant relations, and evaluation for stress-free ownership.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🤝</span>
+      <div class="service-title">Real Estate Collaborations</div>
+      <div class="service-desc">Joint ventures, builder partnerships, and investor collaborations for large-scale development projects.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">⚖️</span>
+      <div class="service-title">Legal Documentation</div>
+      <div class="service-desc">Expert guidance through all paperwork — sale deeds, registry, NOCs, and regulatory compliance.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🌆</span>
+      <div class="service-title">Commercial Spaces</div>
+      <div class="service-desc">Showrooms, offices, warehouses, and industrial land across Delhi — sourced to match your exact business requirements.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROPERTY TYPES -->
+<section id="properties">
+  <div class="reveal">
+    <div class="section-eyebrow">Our Portfolio</div>
+    <h2 class="section-title">Every Kind of<br>Property, One Roof</h2>
+    <div class="gold-line"></div>
+    <p class="section-desc">Whether you seek a cozy apartment or an industrial warehouse, our diverse portfolio has you covered across Delhi NCR.</p>
+  </div>
+  <div class="props-grid">
+    <div class="prop-card reveal">
+      <div class="prop-num">01</div>
+      <div class="prop-title">Builder Floors</div>
+      <div class="prop-desc">2 BHK, 3 BHK & 4 BHK — modern builder floor units in prime Delhi localities with top-class amenities.</div>
+    </div>
+    <div class="prop-card reveal" style="transition-delay:0.1s">
+      <div class="prop-num">02</div>
+      <div class="prop-title">Independent Houses & Bungalows</div>
+      <div class="prop-desc">Standalone homes offering privacy and space — perfect for families seeking a true home in Delhi.</div>
+    </div>
+    <div class="prop-card reveal" style="transition-delay:0.2s">
+      <div class="prop-num">03</div>
+      <div class="prop-title">Commercial Showrooms & Offices</div>
+      <div class="prop-desc">High-visibility retail spaces and professional office environments in key commercial corridors.</div>
+    </div>
+    <div class="prop-card reveal" style="transition-delay:0.1s">
+      <div class="prop-num">04</div>
+      <div class="prop-title">Warehouses & Industrial Land</div>
+      <div class="prop-desc">Large-format industrial and logistics spaces for businesses operating at scale across NCR.</div>
+    </div>
+    <div class="prop-card reveal" style="transition-delay:0.2s">
+      <div class="prop-num">05</div>
+      <div class="prop-title">Farm Houses & Agricultural Land</div>
+      <div class="prop-desc">Tranquil farmhouses on the outskirts of Delhi — ideal for investment or weekend retreats.</div>
+    </div>
+    <div class="prop-card reveal" style="transition-delay:0.3s" style="background: var(--ink); color: var(--cream);">
+      <div class="prop-num" style="color: rgba(201,151,58,0.3)">06</div>
+      <div class="prop-title">PG & Hostels</div>
+      <div class="prop-desc">Verified paying guest accommodations and hostels — ideal for students and working professionals new to Delhi.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MATTA FLOORS PROJECT -->
+<section id="project">
+  <div class="project-content">
+    <div class="section-eyebrow reveal">Signature Development</div>
+    <h2 class="section-title reveal">Matta Floors</h2>
+    <div class="gold-line reveal"></div>
+    <div class="project-location reveal">
+      <span>📍</span> Old Rajinder Nagar &amp; Patel Nagar, New Delhi
+    </div>
+    <p class="section-desc reveal" style="color: rgba(245,240,232,0.65)">Our flagship residential development — a thoughtfully designed gated community that redefines urban living in the heart of Delhi.</p>
+    <div class="amenities-list reveal">
+      <div class="amenity-item"><div class="amenity-check">✓</div>Gated Community with CCTV Security</div>
+      <div class="amenity-item"><div class="amenity-check">✓</div>Power Backup & 24-Hour Water Supply</div>
+      <div class="amenity-item"><div class="amenity-check">✓</div>Rainwater Harvesting & Sewage Treatment</div>
+      <div class="amenity-item"><div class="amenity-check">✓</div>Children's Play Area & Common Garden</div>
+      <div class="amenity-item"><div class="amenity-check">✓</div>Maintenance Staff & Lift Facility</div>
+    </div>
+    <div style="margin-top:2.5rem" class="reveal">
+      <a href="#contact" class="btn-primary">Enquire About Matta Floors</a>
+    </div>
+  </div>
+  <div class="project-image">
+    <div class="project-img-badge">Now Available</div>
+  </div>
+</section>
+
+<!-- REPUTATION -->
+<section id="reputation">
+  <div class="reveal">
+    <div class="section-eyebrow">Our Track Record</div>
+    <h2 class="section-title">Trusted by Thousands<br>Across Delhi</h2>
+    <div class="gold-line"></div>
+  </div>
+  <div class="rep-grid">
+    <div>
+      <div class="big-stat reveal">
+        <span class="big-stat-num">4.8</span>
+        <div class="big-stat-label">Google Rating</div>
+      </div>
+      <div class="big-stat reveal" style="margin-top:1px; background: #22190f; transition-delay:0.1s">
+        <span class="big-stat-num">320<span style="font-size:2.2rem">+</span></span>
+        <div class="big-stat-label">Properties Sold</div>
+      </div>
+      <div class="big-stat reveal" style="margin-top:1px; background: var(--gold); transition-delay:0.2s">
+        <span class="big-stat-num" style="color: var(--ink)">1,107<span style="font-size:2.2rem">+</span></span>
+        <div class="big-stat-label" style="color: rgba(26,20,16,0.6)">Properties Leased</div>
+      </div>
+    </div>
+    <div class="review-grid reveal" style="transition-delay:0.15s">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <div class="review-text">"Sunny Matta and his team have deep industry knowledge and an extensive inventory in Patel Nagar. Found us the perfect 3 BHK within a week. Highly professional and reliable throughout the process."</div>
+        <div class="review-author">— Verified Google Review</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <div class="review-text">"The most helpful real estate team I've encountered in Delhi. They didn't just show properties — they genuinely understood what we needed and guided us to the right investment at the right price."</div>
+        <div class="review-author">— Verified Google Review</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <div class="review-text">"Matta Properties handled our tenant verification, lease negotiation and documentation seamlessly. 14 years of experience shows in every interaction. Will recommend to all family and friends."</div>
+        <div class="review-author">— Verified Google Review</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="section-eyebrow">Get In Touch</div>
+    <h2 class="section-title">Visit Us or Call<br>Anytime</h2>
+    <div class="gold-line"></div>
+  </div>
+  <div class="contact-grid">
+    <!-- Hours -->
+    <div class="contact-block reveal">
+      <h3>Business Hours</h3>
+      <div class="hours-table">
+        <div class="hours-row" id="row-mon"><span class="hours-day">Monday</span><span class="hours-time">10:00 AM – 3:00 PM</span></div>
+        <div class="hours-row" id="row-tue"><span class="hours-day">Tuesday</span><span class="hours-time">10:00 AM – 9:00 PM</span></div>
+        <div class="hours-row" id="row-wed"><span class="hours-day">Wednesday</span><span class="hours-time">10:00 AM – 9:00 PM</span></div>
+        <div class="hours-row" id="row-thu"><span class="hours-day">Thursday</span><span class="hours-time">10:00 AM – 9:00 PM</span></div>
+        <div class="hours-row" id="row-fri"><span class="hours-day">Friday</span><span class="hours-time">10:00 AM – 9:00 PM</span></div>
+        <div class="hours-row" id="row-sat"><span class="hours-day">Saturday</span><span class="hours-time">10:00 AM – 9:00 PM</span></div>
+        <div class="hours-row" id="row-sun"><span class="hours-day">Sunday</span><span class="hours-time">10:00 AM – 9:00 PM</span></div>
+      </div>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="contact-block reveal" style="transition-delay:0.1s">
+      <h3>Contact Information</h3>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Primary</div>
+            <a href="tel:+919811233310" class="contact-val">+91 98112 33310</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div>
+            <div class="contact-label">Secondary</div>
+            <a href="tel:+918047807650" class="contact-val">+91 80478 07650</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <a href="mailto:abc@gmail.com" class="contact-val">abc@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🌐</div>
+          <div>
+            <div class="contact-label">Website</div>
+            <a href="https://mattaproperties.in/" target="_blank" class="contact-val">mattaproperties.in</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">👤</div>
+          <div>
+            <div class="contact-label">Manager</div>
+            <span class="contact-val">Sunny Matta</span>
+          </div>
+        </div>
+        <div class="contact-item" style="align-items:flex-start">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Address</div>
+            <span class="contact-val" style="font-size:0.82rem; line-height:1.5; display:block">15/5, Block 15, East Patel Nagar,<br>Patel Nagar, New Delhi – 110008</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div class="contact-block reveal" style="transition-delay:0.2s">
+      <h3>Find Us</h3>
+      <div class="map-embed">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.3!2d77.1702279!3d28.646789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d038fe764763d%3A0x17c842cb4b8b367a!2sMatta%20Properties!5e0!3m2!1sen!2sin!4v1234567890"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <div style="margin-top:1.2rem; font-size:0.78rem; color:var(--text-light); line-height:1.6">
+        <strong style="color:var(--text-mid)">Nearby landmarks:</strong><br>
+        West Patel Nagar Metro Station • Shadipur Metro Station (5-10 min walk) • Durga Mandir Area
+      </div>
+      <div style="margin-top:1.5rem">
+        <a href="https://maps.google.com/?q=Matta+Properties+Patel+Nagar+Delhi" target="_blank" class="btn-primary" style="font-size:0.78rem; padding:0.65rem 1.3rem">Open in Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="logo">Matta <span>Properties</span></div>
+    <p style="margin-top:0.4rem; font-size:0.75rem">15/5 Block 15, East Patel Nagar, New Delhi 110008</p>
+  </div>
+  <p>© 2024 Matta Properties. All rights reserved. | <a href="https://mattaproperties.in/">mattaproperties.in</a></p>
+</footer>
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Highlight today's hours
+  const days = ['sun','mon','tue','wed','thu','fri','sat'];
+  const today = days[new Date().getDay()];
+  const todayRow = document.getElementById('row-' + today);
+  if (todayRow) todayRow.classList.add('today');
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
